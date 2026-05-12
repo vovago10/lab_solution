@@ -14,11 +14,11 @@ export const handler = async (event) => {
       title: item.title ? item.title.S : null,
       authorId: item.authorId ? item.authorId.S : null,
       category: item.category ? item.category.S : null,
-      watchHref: item.watchHref ? item.watchHref.S : "", // ДОДАНО
-      length: item.length ? item.length.S : ""         // ДОДАНО
+      watchHref: item.watchHref ? item.watchHref.S : "", 
+      length: item.length ? item.length.S : ""         
     }));
 
-    // 2. ПАКУЄМО ДАНІ В КОНВЕРТ ДЛЯ API GATEWAY
+   
     return {
       statusCode: 200,
       headers: {

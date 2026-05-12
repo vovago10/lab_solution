@@ -6,6 +6,8 @@ export const handler = async (event) => {
   try {
     const data = await client.send(new ScanCommand({ TableName: process.env.TABLE_NAME }));
     
+    throw new Error("Failed to fetch authors");
+
     const authors = data.Items.map(item => ({
       id: item.id ? item.id.S : null,
       firstName: item.firstName ? item.firstName.S : null,
@@ -26,7 +28,7 @@ export const handler = async (event) => {
     
     return { 
       statusCode: 500, 
-      // ТЕПЕР CORS Є І В ПОМИЛЦІ! Фронтенд скаже тобі дякую.
+     
       headers: { 
         "Content-Type": "application/json", 
         "Access-Control-Allow-Origin": "*" 

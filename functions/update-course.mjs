@@ -3,7 +3,7 @@ import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
 const client = new DynamoDBClient({ region: process.env.REGION });
 
 export const handler = async (event) => {
-  // Дістаємо ID з URL (наприклад: /courses/101)
+  
   const courseId = event.pathParameters ? event.pathParameters.id : "1";
   
   let body = {};
@@ -22,7 +22,7 @@ export const handler = async (event) => {
     };
   }
   
-  // Беремо ID з URL (courseId), а не з тіла, щоб уникнути конфліктів
+  
   const itemToSave = {
     "id": { S: courseId }, 
     "title": { S: body.title || "Updated Course" },

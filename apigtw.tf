@@ -1,21 +1,17 @@
-# ==========================================
-# 1. СТВОРЕННЯ API GATEWAY
-# ==========================================
+
 resource "aws_api_gateway_rest_api" "this" {
   name        = "${module.base_label.id}-api"
   description = "API Gateway for University App"
 }
 
-# ==========================================
-# 2. МАРШРУТ: /authors
-# ==========================================
+
 resource "aws_api_gateway_resource" "authors" {
   rest_api_id = aws_api_gateway_rest_api.this.id
   parent_id   = aws_api_gateway_rest_api.this.root_resource_id
   path_part   = "authors"
 }
 
-# GET /authors
+
 resource "aws_api_gateway_method" "get_all_authors" {
   rest_api_id   = aws_api_gateway_rest_api.this.id
   resource_id   = aws_api_gateway_resource.authors.id
@@ -38,16 +34,13 @@ resource "aws_lambda_permission" "apigw_get_all_authors" {
   source_arn    = "${aws_api_gateway_rest_api.this.execution_arn}/*/*"
 }
 
-# ==========================================
-# 3. МАРШРУТ: /courses
-# ==========================================
+
 resource "aws_api_gateway_resource" "courses" {
   rest_api_id = aws_api_gateway_rest_api.this.id
   parent_id   = aws_api_gateway_rest_api.this.root_resource_id
   path_part   = "courses"
 }
 
-# GET /courses
 resource "aws_api_gateway_method" "get_all_courses" {
   rest_api_id   = aws_api_gateway_rest_api.this.id
   resource_id   = aws_api_gateway_resource.courses.id
@@ -92,15 +85,13 @@ resource "aws_lambda_permission" "apigw_save_course" {
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.this.execution_arn}/*/*"
 }
-# 4. МАРШРУТ: /courses/{id}
-# ==========================================
+
 resource "aws_api_gateway_resource" "course_id" {
   rest_api_id = aws_api_gateway_rest_api.this.id
   parent_id   = aws_api_gateway_resource.courses.id
   path_part   = "{id}"
 }
 
-# GET /courses/{id}
 resource "aws_api_gateway_method" "get_course" {
   rest_api_id   = aws_api_gateway_rest_api.this.id
   resource_id   = aws_api_gateway_resource.course_id.id
@@ -123,7 +114,6 @@ resource "aws_lambda_permission" "apigw_get_course" {
   source_arn    = "${aws_api_gateway_rest_api.this.execution_arn}/*/*"
 }
 
-# PUT /courses/{id}
 resource "aws_api_gateway_method" "update_course" {
   rest_api_id   = aws_api_gateway_rest_api.this.id
   resource_id   = aws_api_gateway_resource.course_id.id
@@ -169,9 +159,7 @@ resource "aws_lambda_permission" "apigw_delete_course" {
   source_arn    = "${aws_api_gateway_rest_api.this.execution_arn}/*/*"
 }
 
-# ==========================================
-# 5. НАЛАШТУВАННЯ CORS (Методи OPTIONS)
-# ==========================================
+
 locals {
   cors_resources = {
     "courses"   = aws_api_gateway_resource.courses.id
@@ -226,13 +214,10 @@ resource "aws_api_gateway_integration_response" "cors" {
   depends_on = [aws_api_gateway_integration.cors]
 }
 
-# ==========================================
-# 6. ПУБЛІКАЦІЯ АРІ (Deployment та Stage)
-# ==========================================
+
 resource "aws_api_gateway_deployment" "this" {
   rest_api_id = aws_api_gateway_rest_api.this.id
 
-  # === МАГІЯ, ЯКА РОБИТЬ АВТОМАТИЧНИЙ DEPLOY ПРИ ЗМІНАХ ===
   triggers = {
     redeployment = timestamp()
   }
@@ -253,14 +238,13 @@ resource "aws_api_gateway_deployment" "this" {
   }
 }
 
-# Створюємо Stage з назвою dev
+
 resource "aws_api_gateway_stage" "dev" {
   deployment_id = aws_api_gateway_deployment.this.id
   rest_api_id   = aws_api_gateway_rest_api.this.id
   stage_name    = "dev"
 }
 
-# Виводимо URL у консоль після terraform apply
 output "invoke_url" {
   description = "Скопіюй цей URL і встав у свій фронтенд (API_URL)"
   value       = aws_api_gateway_stage.dev.invoke_url

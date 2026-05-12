@@ -44,7 +44,7 @@ export const handler = async (event) => {
     
     console.log(`Course ${finalId} saved successfully`);
 
-    // ВАЖЛИВО: Створюємо правильну відповідь ДЛЯ ФРОНТЕНДУ (з нашим новим ID)
+   
     const responseBody = {
         id: finalId,
         title: body.title || "New Course",
@@ -60,7 +60,7 @@ export const handler = async (event) => {
         "Content-Type": "application/json", 
         "Access-Control-Allow-Origin": "*" 
       },
-      body: JSON.stringify(responseBody) // Повертаємо об'єкт з ID
+      body: JSON.stringify(responseBody) 
     };
     
   } catch (err) {

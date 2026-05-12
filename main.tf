@@ -18,6 +18,7 @@ module "dynamodb_authors" {
   hash_key   = "id"
   context    = module.base_label.context
 }
+
 locals {
   lambdas = {
     "get-all-authors" = {
@@ -63,4 +64,15 @@ module "lambda_functions" {
   dynamodb_action = each.value.action
   source_file     = "${path.root}/functions/${each.key}.js"
   context         = module.base_label.context
+}
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  context     = module.base_label.context
+  alert_email = "v.rozhko07@gmail.com" 
+  
+  slack_webhook_url = var.slack_webhook_url
+  lambda_function_names = {
+    for k, v in module.lambda_functions : k => v.function_name
+  }
 }

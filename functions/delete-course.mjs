@@ -3,7 +3,7 @@ import { DynamoDBClient, DeleteItemCommand } from "@aws-sdk/client-dynamodb";
 const client = new DynamoDBClient({ region: process.env.REGION });
 
 export const handler = async (event) => {
-  // Дістаємо ID з URL (наприклад, /courses/123)
+ 
   const courseId = event.pathParameters ? event.pathParameters.id : "1";
   
   const params = { 

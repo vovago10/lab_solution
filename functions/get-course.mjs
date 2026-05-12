@@ -3,7 +3,7 @@ import { DynamoDBClient, GetItemCommand } from "@aws-sdk/client-dynamodb";
 const client = new DynamoDBClient({ region: process.env.REGION });
 
 export const handler = async (event) => {
-  // Дістаємо {id} з URL (наприклад: /courses/101)
+ 
   const courseId = event.pathParameters ? event.pathParameters.id : event.id;
 
   if (!courseId) {
@@ -25,7 +25,7 @@ export const handler = async (event) => {
   try {
     const data = await client.send(new GetItemCommand(params));
     
-    // Якщо курс не знайдено в базі
+    
     if (!data.Item) {
       return { 
         statusCode: 404, 
